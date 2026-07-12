@@ -1,12 +1,25 @@
-﻿using Microsoft.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace SOLID.DIP
 {
-    internal class DIPExample
+    public class DIPExample
     {
+        public void Run()
+        {
+            Console.WriteLine("DIP example:");
+            Console.WriteLine("The exporter depends on an abstraction, so the logger can change safely.");
+            Console.WriteLine();
+
+            var fileExport = new DataExporter(new FileLogger());
+            fileExport.ExportData("Customer report");
+
+            var databaseExport = new DataExporter(new DatabaseLogger());
+            databaseExport.ExportData("Sales report");
+
+            Console.WriteLine();
+            Console.WriteLine("DIP idea: the high-level exporter does not know which logger it uses.");
+        }
     }
 
 
@@ -82,7 +95,7 @@ namespace SOLID.DIP
         }
     }
 
-    
+
 
     public class FileLogger : ILogger
     {
@@ -101,3 +114,4 @@ namespace SOLID.DIP
     }
 
 }
+
