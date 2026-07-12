@@ -12,3 +12,4 @@ D:\PROJECTS-OTHERS\S-O-L-I-D\obj\Debug\net9.0\refint\SOLID.dll
 D:\PROJECTS-OTHERS\S-O-L-I-D\obj\Debug\net9.0\SOLID.pdb
 D:\PROJECTS-OTHERS\S-O-L-I-D\obj\Debug\net9.0\SOLID.genruntimeconfig.cache
 D:\PROJECTS-OTHERS\S-O-L-I-D\obj\Debug\net9.0\ref\SOLID.dll
+D:\PROJECTS-OTHERS\S-O-L-I-D\obj\Debug\net9.0\SOLID.sourcelink.json
