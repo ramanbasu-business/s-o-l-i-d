@@ -11,12 +11,9 @@ namespace SOLID.DIP
             Console.WriteLine("The exporter depends on an abstraction, so the logger can change safely.");
             Console.WriteLine();
 
-            var fileExport = new DataExporter(new FileLogger());
-            fileExport.ExportData("Customer report");
-
-            var databaseExport = new DataExporter(new DatabaseLogger());
-            databaseExport.ExportData("Sales report");
-
+            var fileExport = new DataExporter();
+            fileExport.ExportDataFromFile();
+                        
             Console.WriteLine();
             Console.WriteLine("DIP idea: the high-level exporter does not know which logger it uses.");
         }
