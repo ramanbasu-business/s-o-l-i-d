@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace SOLID.OCP
 {
-    public class ShapeExample
+    public class OCPExample
     {
 
         public void Run()

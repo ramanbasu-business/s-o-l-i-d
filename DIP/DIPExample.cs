@@ -1,0 +1,103 @@
+﻿using Microsoft.Data.SqlClient;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace SOLID.DIP
+{
+    internal class DIPExample
+    {
+    }
+
+
+    // Main Execution
+    public class DataExporter
+    {
+        public void ExportDataFromFile()
+        {
+            ExceptionLogger exceptionLogger;
+
+            try
+            {
+                // code to export data to database
+            }
+            catch (IOException e)
+            {
+                exceptionLogger = new ExceptionLogger(new DBLogger());
+                exceptionLogger.LogException(e);
+            }
+            catch (SqlException e)
+            {
+                exceptionLogger = new ExceptionLogger(new FileLogger());
+                exceptionLogger.LogException(e);
+            }
+            catch (Exception e)
+            {
+                exceptionLogger = new ExceptionLogger(new FileLogger());
+                exceptionLogger.LogException(e);
+            }
+        }
+    }
+
+
+    public interface ILogger
+    {
+        void LogMessage(string message);
+    }
+
+    public class ExceptionLogger
+    {
+        private readonly ILogger logger;
+
+        public ExceptionLogger(ILogger pLogger)
+        {
+            this.logger = pLogger;
+        }
+
+        //public void LogMessage(Exception aException)
+        //{
+        //    //Console.WriteLine($"ExceptionLogger: {message}");
+
+        //    FileLogger fileLogger = new FileLogger();
+        //    fileLogger.LogMessage(GetUserReadableMessage(aException));
+        //}
+
+        //public void LogToDatabase(Exception aException)
+        //{
+        //    // code to log exception to database
+        //    DBLogger dBLogger = new DBLogger();
+        //    dBLogger.LogMessage(GetUserReadableMessage(aException));
+        //}
+
+        public void LogException(Exception aException)
+        {
+            string strMessage = GetUserReadableMessage(aException);
+            this.logger.LogMessage(strMessage);
+        }
+
+        private string GetUserReadableMessage(Exception aException)
+        {
+            // code to convert Exception's stack trace and message to user readable format.
+            return aException.Message;
+        }
+    }
+
+    
+
+    public class FileLogger : ILogger
+    {
+        public void LogMessage(string message)
+        {
+            Console.WriteLine($"FileLogger: {message}");
+        }
+    }
+
+    public class DBLogger : ILogger
+    {
+        public void LogMessage(string message)
+        {
+            Console.WriteLine($"DBLogger: {message}");
+        }
+    }
+
+}

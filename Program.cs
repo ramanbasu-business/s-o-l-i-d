@@ -1,4 +1,7 @@
 using SOLID.OCP;
+using SOLID.LSP;
+using SOLID.ISP;
+using SOLID.NONDIP;
 using SOLID.SRP;
 
 while (true)
@@ -6,13 +9,16 @@ while (true)
     Console.WriteLine("Select an example to run:");
     Console.WriteLine("1 - Single Responsibility Principle");
     Console.WriteLine("2 - Open/Closed Principle");
-    Console.WriteLine("3 - Exit");
+    Console.WriteLine("3 - Liskov Substitution Principle");
+    Console.WriteLine("4 - Interface Segregation Principle");
+    Console.WriteLine("5 - Dependency Inversion Principle");
+    Console.WriteLine("6 - Exit");
     Console.Write("Choice: ");
 
     var choice = Console.ReadLine();
     Console.WriteLine();
 
-    if (choice == "3")
+    if (choice == "6")
     {
         break;
     }
@@ -23,10 +29,19 @@ while (true)
             new SRPExample().Run();
             break;
         case "2":
-            new ShapeExample().Run();
+            new OCPExample().Run();
+            break;
+        case "3":
+            new LSPExample().Run();
+            break;
+        case "4":
+            new ISPExample().Run();
+            break;
+        case "5":
+            new NonDIPExample().Run();
             break;
         default:
-            Console.WriteLine("Invalid choice. Pick 1, 2, or 3.");
+            Console.WriteLine("Invalid choice. Pick 1 through 6.");
             break;
     }
 

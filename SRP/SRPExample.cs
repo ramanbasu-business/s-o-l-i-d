@@ -15,8 +15,8 @@ namespace SOLID.SRP
             Console.WriteLine("SRP example:");
 
             var emailService = new EmailService();
-            var userRepository = new InMemoryUserRepository();
-            var userService = new UserService(emailService, userRepository);
+            IUserRepository userRepository = new UserRepository();
+            UserService userService = new UserService(emailService, userRepository);
 
             userService.Register("demo@example.com", "p@ssword");
 
@@ -87,6 +87,8 @@ namespace SOLID.SRP
         {
             if (!emailService.ValidateEmail(email))
                 throw new ValidationException("Email is not an email");
+            
+            
             var user = new User(email, password);
 
             // SRP: this service only coordinates the workflow.
@@ -106,7 +108,7 @@ namespace SOLID.SRP
     /// Simple in-memory repository used to keep the SRP example buildable.
     /// A real application would replace this with a database-backed implementation.
     /// </summary>
-    public class InMemoryUserRepository : IUserRepository
+    public class UserRepository : IUserRepository
     {
         private readonly List<User> users = new();
 
@@ -132,6 +134,8 @@ namespace SOLID.SRP
             // The SRP sample does not need a real mail server.
             // Keeping the message in memory keeps the example local and buildable.
             sentMessages.Add(message);
+            
+            Console.WriteLine("An email has been sent to the registered user");
             return true;
         }
 
