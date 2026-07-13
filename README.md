@@ -30,6 +30,10 @@ The shape example shows how to add new shapes without changing the area-calculat
 
 ### LSP - Liskov Substitution Principle
 * Objects of a base type should be replaceable with objects of derived types without breaking the program. *
+* Lean interfaces make it easier to avoid design violations.
+* Do not bypass functionality: Empty method overrides used to "hide" inherited logic indicate a faulty hierarchy.
+* Subclasses cannot throw unexpected exceptions for inherited methods.
+* 
 * The Cash and Online payment examples show how to use the right abstractions. *
 
 ### ISP - Interface Segregation Principle

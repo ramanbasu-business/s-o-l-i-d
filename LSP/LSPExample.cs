@@ -13,11 +13,14 @@ namespace SOLID.LSP
             Console.WriteLine("An online payment is expected.");
             Console.WriteLine();
 
-            var cashPayment = new CashPayment();
+            IPayment cashPayment = new CashPayment();
             cashPayment.ProcessPayment();
-            var onlinePayment = new OnlinePayment();
+
+
+            IOnlinePayment onlinePayment = new OnlinePayment();
             onlinePayment.ConnectToGateway();
             onlinePayment.ProcessPayment();
+
         }
     }
 
