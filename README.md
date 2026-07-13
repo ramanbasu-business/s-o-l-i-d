@@ -29,9 +29,8 @@ A class should be open for extension but closed for modification.
 The shape example shows how to add new shapes without changing the area-calculation loop.
 
 ### LSP - Liskov Substitution Principle
-Objects of a base type should be replaceable with objects of derived types without breaking the program.
-
-The SQL file example shows how readable and writable files can be used through the right abstractions.
+* Objects of a base type should be replaceable with objects of derived types without breaking the program. *
+* The Cash and Online payment examples show how to use the right abstractions. *
 
 ### ISP - Interface Segregation Principle
 Clients should not be forced to depend on methods they do not use.

@@ -34,6 +34,16 @@ namespace SOLID.OCP
     public abstract class Shape
     {
         public abstract double CalculateArea();
+
+
+
+        /// <summary>
+        /// Sometimes you want to provide a default implementation for some methods, while leaving others abstract.
+        /// </summary>
+        public virtual void Describe()
+        {
+            Console.WriteLine("This is a shape.");
+        }
     }
 
     public class RectangleShape : Shape
